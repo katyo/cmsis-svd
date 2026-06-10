@@ -184,6 +184,10 @@ def _get_int(node: Element, tag: str, default: Any = None) -> Union[int, Any]:
 
             if text_value.startswith('0x'):
                 ret_value = int(text_value[2:], 16)  # hexadecimal
+            elif text_value.startswith('0o'):
+                ret_value = int(text_value[2:], 8)   # octal
+            elif text_value.startswith('0b'):
+                ret_value = int(text_value[2:], 2)   # binary
             elif text_value.startswith('#'):
                 # TODO(posborne): Deal with strange #1xx case better
                 #
